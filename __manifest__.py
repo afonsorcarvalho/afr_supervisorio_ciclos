@@ -1,6 +1,6 @@
 {
     'name': 'Supervisório Ciclos',
-    'version': '16.0.1.0.2',
+    'version': '16.0.1.0.3',
     'category': 'Manufacturing',
     'summary': 'Módulo para gerenciamento de ciclos',
     'description': """

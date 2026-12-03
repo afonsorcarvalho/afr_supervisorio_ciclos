@@ -280,11 +280,11 @@
                                 <div class="row mt-4" style="page-break-inside: avoid;">
                                     <div class="col-12 text-center">
                                         <!-- max-width + max-height: escala pelo limite atingido primeiro, sem quebrar em 2 páginas.
-                                             Altura derivada do paperformat: área útil (página - margens - 45mm de título/tabela/legenda)
+                                             Altura derivada do paperformat: área útil (página - margens - 20mm de título/tabela/legenda)
                                              convertida pelo zoom que o Odoo aplica ao wkhtmltopdf (96/dpi). -->
                                         <t t-set="foto_pf" t-value="o.env.company.paperformat_id"/>
                                         <t t-set="foto_page_h" t-value="(foto_pf.format == 'custom' and foto_pf.page_height) or {'A4': 297, 'Letter': 279.4, 'Legal': 355.6, 'A5': 210}.get(foto_pf.format, 297)"/>
-                                        <t t-set="foto_max_h" t-value="int((foto_page_h - (foto_pf.margin_top or 0) - (foto_pf.margin_bottom or 0) - 45) * (foto_pf.dpi or 96) / 96.0)"/>
+                                        <t t-set="foto_max_h" t-value="int((foto_page_h - (foto_pf.margin_top or 0) - (foto_pf.margin_bottom or 0) - 20) * (foto_pf.dpi or 96) / 96.0)"/>
                                         <img t-if="foto.imagem" t-attf-src="data:image/png;base64,{{foto.imagem}}"
                                              t-attf-style="max-width: 100%; max-height: {{foto_max_h}}mm; width: auto; height: auto; display: block; margin: 0 auto; border: 1px solid #ddd; background: white;"
                                              t-att-alt="foto.titulo"/>
